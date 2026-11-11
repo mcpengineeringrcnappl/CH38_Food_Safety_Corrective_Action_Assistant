@@ -1,0 +1,15 @@
+
+> mcp-ch38-food-safety-corrective-action-assistant@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-4ejcRA
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 87ms
+ ✓ src/learning.test.tsx (10 tests) 238ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:34:44
+   Duration  770ms (environment 37%, tests 27%, transform 16%, import 10%, setup 10%)
+

@@ -1,0 +1,143 @@
+{
+  "chapter": 38,
+  "title": "Food Safety Corrective Action Assistant",
+  "concept": "Human Approval, Secure Autonomy and Agent Governance",
+  "domain": "Food Safety & Quality",
+  "policy": "Define autonomy tiers, approval thresholds, escalation and complete decision records.",
+  "entities": [
+    "Batch",
+    "deviation",
+    "evidence",
+    "action",
+    "approver",
+    "disposition"
+  ],
+  "capabilities": [
+    {
+      "name": "evidence_collection",
+      "description": "Evidence collection",
+      "server": "primary"
+    },
+    {
+      "name": "corrective_action_draft",
+      "description": "corrective-action draft",
+      "server": "primary"
+    },
+    {
+      "name": "approval_gate",
+      "description": "approval gate",
+      "server": "primary"
+    },
+    {
+      "name": "closure_evidence",
+      "description": "closure evidence",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "food_safety-review",
+  "records": [
+    {
+      "id": "fb0936b2-315e-4852-84fc-66434a6e56b2",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Batch / synthetic alpha",
+      "kind": "Batch",
+      "data": {
+        "batch": "Synthetic batch token",
+        "deviation": "Training temperature deviation",
+        "evidence_complete": true
+      }
+    },
+    {
+      "id": "b078d98e-959b-462a-a84b-1f7fd83d516f",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Batch / synthetic beta",
+      "kind": "Batch",
+      "data": {
+        "batch": "Synthetic batch token",
+        "deviation": "Training temperature deviation",
+        "evidence_complete": true
+      }
+    },
+    {
+      "id": "cfa4a4fc-e4eb-48d7-91c2-8eb95d26f769",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Batch / synthetic alpha",
+      "kind": "Batch",
+      "data": {
+        "batch": "Synthetic batch token",
+        "deviation": "Training temperature deviation",
+        "evidence_complete": true
+      }
+    },
+    {
+      "id": "e2b7328c-0a30-43d0-95c6-9ab1e77fa80a",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Batch / synthetic beta",
+      "kind": "Batch",
+      "data": {
+        "batch": "Synthetic batch token",
+        "deviation": "Training temperature deviation",
+        "evidence_complete": true
+      }
+    }
+  ],
+  "example_parameters": {
+    "supervisor_reviewed": true
+  },
+  "denied_parameters": {
+    "supervisor_reviewed": false
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "supervisor_reviewed": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "batch": {
+        "type": "string"
+      },
+      "deviation": {
+        "type": "string"
+      },
+      "evidence_complete": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "batch",
+      "deviation",
+      "evidence_complete"
+    ]
+  },
+  "ui_port": 5211,
+  "api_port": 8038,
+  "accent": "#365f88",
+  "personas": [
+    "Quality manager",
+    "auditor",
+    "plant supervisor"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}
